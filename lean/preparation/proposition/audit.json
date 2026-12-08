@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero edges the slot domain is empty. Every admitted cubic graph has positive order and edges.",
+      "clause": "handshake-schedule",
+      "conclusion": "The slot-to-edge coverage is bijective, so every handshake is prescribed and every prescribed edge occurs exactly once.",
+      "definitions": "Each slot contains an oriented pair of players and a one- or two-glove move. Move.edge forgets orientation using Sym2.",
+      "dependencies": "Uses Mathlib SimpleGraph, Sym2 and Fin over the cardinality of the edge set.",
+      "hypotheses": "The handshake graph is finite, undirected and simple.",
+      "nonvacuity": "Enumerate the edges and assign one new glove to each to obtain a valid schedule.",
+      "quantifiers": "For every prescribed unordered edge there exists exactly one slot covering it. Slots range over a finite set of the same cardinality as the edge set.",
+      "scope_and_credit": "Matches the handshake sequence and cost domain of Definition 1, pp. 2–3 of Byrne, Sherwood and Wilmarth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Using opposite sides of one physical glove in a two-glove slot would make the two outside union equations force equal after-labels. Cleanliness together with direct insertion makes those labels distinct singletons of the endpoints. Thus the overlapping-side case adds no legal clean moves.",
+      "clause": "clean-trace",
+      "conclusion": "A clean trace models the source contamination rules at all times, and the set of cost witnesses requires such a trace.",
+      "definitions": "A side is a physical glove with one Boolean orientation. A one-glove move gives opposite direct touches. A two-glove move updates the directly touched inside labels and both outside labels by their prior union. The clean predicate tests prior subsets of each touching player singleton.",
+      "dependencies": "Move.touches, Move.Clean and Move.Transition in the frozen target.",
+      "hypotheses": "Labels on sides unaffected by the stated contact rules persist. A two-side constructor requires distinct oriented sides.",
+      "nonvacuity": "Each edge can use two previously empty sides of its own physical glove in a one-glove slot.",
+      "quantifiers": "Initial labels are empty on every physical glove side. Every slot has both the prescribed transition and the clean direct-touch check.",
+      "scope_and_credit": "The contact rules are Byrne, Sherwood and Wilmarth, Definition 1, pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated use of a glove or use of both sides counts that physical glove once. A graph with no edges has cost zero.",
+      "clause": "minimum-physical-glove-cost",
+      "conclusion": "The set of feasible costs is nonempty, so its natural infimum is its least member.",
+      "definitions": "The finite union of glove IDs appearing in moves is counted by cardinality. The natural infimum of the set of witnessed costs is gl(G).",
+      "dependencies": "CubicGlove.gloveCosts and Schedule.used, and the natural complete-lattice infimum.",
+      "hypotheses": "The edge set is finite. Each fresh single-glove move is clean from empty labels.",
+      "nonvacuity": "One fresh glove per edge gives an upper bound by the number of edges and supplies an attained admissible cost.",
+      "quantifiers": "For each finite graph the natural cost set ranges over glove carriers and all clean schedules for that graph.",
+      "scope_and_credit": "Matches the minimum over all clean schedules in Definition 1, p. 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive order and simplicity force n at least four and the degree sum forces n even. At order four the only graph up to isomorphism is K4 and the maximum is 3 for that order.",
+      "clause": "cubic-order-maximum",
+      "conclusion": "The target uses the attained M_gl(3,n) before dividing by n in the reals.",
+      "definitions": "Relabeling any n-vertex graph onto Fin n preserves traces and costs. The natural supremum of the finite nonempty achievable value set is the maximum.",
+      "dependencies": "IsRegularOfDegree on SimpleGraph (Fin n), natural sSup, and real division.",
+      "hypotheses": "Graphs are simple and cubic. Connectedness is unrestricted.",
+      "nonvacuity": "Every even n at least four has a cubic graph, given by the n-cycle with the antipodal matching. Finiteness of possible graphs gives attainment.",
+      "quantifiers": "For each admissible even n at least four, take all simple graphs on Fin n with degree exactly three at every vertex.",
+      "scope_and_credit": "The extremum is defined in §4, p. 14. The fixed upstream finite theorem cubicGloveMax_four covers just n = 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible set is cofinal, and n is positive wherever the normalized maximum enters the limit.",
+      "clause": "asymptotic-limsup",
+      "conclusion": "The limsup on admissible orders is 1/2. The documented mathematical proof gives the stronger convergence of the normalized sequence.",
+      "definitions": "normalizedCubicGloveMax is the attained maximum divided in the reals by the graph order.",
+      "dependencies": "Mathlib filter limsup. The fixed TrureTuring Lean endpoint and adapter require ApproximateInternalBisection, whose cubic instance is supplied in the written solution by Anastos, Cooley, Kang and Kwan, Theorem 1.4.",
+      "hypotheses": "The target equality has no bisection, graph family, or finite-order restriction beyond cubic admissibility.",
+      "nonvacuity": "For each threshold N an even order of the form 2(N + 2) is admissible and beyond the threshold.",
+      "quantifiers": "Every admissible order is included in atTop intersected with the principal filter on the even orders at least four.",
+      "scope_and_credit": "Byrne, Sherwood and Wilmarth posed Problem 2. TrureTuring contributor loning recorded the full written argument in issue 37077, comment 7299535458, using the cited bisection theorem. The finite repair inequality, the K4 case and the separate complete-graph conjecture have their own scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d8c566326f466033e574abb9b6f3d2661f73c8f4cf1447dcb9f32b8878baf797",
+  "repository": "lean4human/L4H-20261208-040753-CA0C-CubicGloveLimsup",
+  "reviewer_operation": "site-review-5CCGEFpXswHxIFnzoVUyErL4eXxCqkXXRWNNYC1kF-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked Definition 1, §3.5, and §4 pp. 14–15 of the fixed arXiv v2 against the English manuscript, the Chinese statement at the same production revision, and the committed Target.lean. The languages and target agree on the original move rules, least distinct-glove cost, maximum for all simple cubic graphs of a fixed order including disconnected graphs, and the limsup on the cofinal admissible orders. The original authors ask Problem 2 as an open question and give Proposition 3 as a general upper bound, which is 4/5 at degree three. The subsequently documented value 1/2 follows by counting distinct directly touched sides for the lower bound. For the upper bound, at most delta*n vertices fail the internal bisection condition from Anastos, Cooley, Kang and Kwan, Theorem 1.4. Deleting crossing edges at those vertices discards at most 3*delta*n edges and leaves a matching. Assign a glove to each pair of a bijection between the halves extending the matching, do the first-half edges, paired crossings, second-half edges, and append one fresh glove per removed edge. Therefore the uniform normalized maximum is between 1/2 and 1/2 + 3*delta for all sufficiently large admissible orders. I independently compiled the fixed upstream modules and the conditional adapter against the frozen target. The finite case n = 4 and the finite repair bound are proved upstream. The asymptotic declaration and the adapter both have ApproximateInternalBisection as an explicit mathematical premise, so the written bisection input remains a formalization obligation.",
+  "source_digest": "06d33ed597e2dfcf8bf26586a7b2d8f861cf5b8c7157063435b824a4de4a57b0",
+  "target_id": "proposition"
+}
