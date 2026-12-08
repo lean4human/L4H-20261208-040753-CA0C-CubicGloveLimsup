@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-040753-CA0C-CubicGloveLimsup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite undirected simple graph $G$, let $\\mathrm{gl}(G)$ be the minimum number of distinct physical gloves used in a clean handshake schedule in the sense of Definition 1. Each vertex is a player and each edge is performed exactly once. A glove has two reversible sides whose labels are initially empty. In a one-glove move the two players directly touch opposite sides. In a two-glove move the worn sides are directly touched and the two outside sides both receive the union of their previous label sets. Each directly touched side gains its player's label, and every other side keeps its labels. A move is clean if each directly touched side previously held only labels of the player touching it, if any.\n\nFor each even integer $n\\ge4$, let $M_{\\mathrm{gl}}(3,n)$ be the maximum of $\\mathrm{gl}(G)$ over all $n$-vertex simple $3$-regular graphs, including disconnected graphs. Determine the limiting upper value asked for in Problem 2. The equality to verify is\n$$\n\\limsup_{\\substack{n\\to\\infty\\\\n\\ge4,\\; n\\ {\\rm even}}}\n  \\frac{M_{\\mathrm{gl}}(3,n)}{n}=\\frac12.\n$$",
+          "title": "Cubic glove numbers in the limit (Byrne, Sherwood and Wilmarth, Problem 2)",
+          "value": "This determines the limiting worst-case glove cost per vertex for cubic graphs. The value reaches the universal lower bound from counting glove sides. The upper estimate is uniform over every sufficiently large admissible order, with one extra glove per crossing edge left outside a matching."
+        },
+        "zh": {
+          "statement": "对有限无向简单图 $G$，设 $\\mathrm{gl}(G)$ 为按原文定义 1 完成清洁握手序列所使用的不同实体手套数的最小值。每个顶点对应一名参与者，每条边恰执行一次。每只手套有可翻转的两面，各面的初始污染标签均为空。单手套握手中，两人分别直接接触手套的两面。双手套握手中，两人各直接接触所戴手套的内侧，两只手套的外侧均更新为原标签集合的并集。每个直接接触面加入接触者的标签，其余各面保留原标签。一次握手是清洁的，当且仅当每个直接接触面原先的标签都属于接触该面的参与者。\n\n对每个偶数 $n\\ge4$，令 $M_{\\mathrm{gl}}(3,n)$ 为所有 $n$ 阶简单三正则图的 $\\mathrm{gl}(G)$ 的最大值，其中包括不连通图。求原文问题 2 所问的极限上确界。待验证的等式为\n$$\n\\limsup_{\\substack{n\\to\\infty\\\\n\\ge4,\\; n\\ {\\rm even}}}\n  \\frac{M_{\\mathrm{gl}}(3,n)}{n}=\\frac12.\n$$",
+          "title": "三正则图手套数的渐近最大值（Byrne、Sherwood 与 Wilmarth，问题 2）",
+          "value": "该等式确定了三正则图在最坏情形下每个顶点所需手套数的渐近值，并达到由手套面计数给出的普遍下界。上界对每个充分大的可允许阶数一致成立，构造中匹配之外的每条跨边至多增加一只手套。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Byrne",
+          "Colby Sherwood",
+          "Brian Wilmarth"
+        ],
+        "locator": "arXiv:2610.17602v2, §4, Problem 2, p. 15. The extremal quantity is defined on p. 14 and the glove model in Definition 1, pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Byrne, Sherwood and Wilmarth posed Problem 2 in arXiv:2610.17602v1 and retained it in v2. The TrureTuring contributor loning documented the written solution with value 1/2 in issue #37077 on 1 December 2026 and submitted PR #37114. It uses the almost-internal bisection theorem of Michael Anastos, Oliver Cooley, Mihyun Kang and Matthew Kwan (Theorem 1.4). The pinned TrureTuring Lean endpoint establishes the limsup with the explicit premise ApproximateInternalBisection. Formalizing that premise remains open in this development.",
+        "revision": "fd0a79aece82274150169ffb4536aec3aa478970",
+        "sha256": "06d33ed597e2dfcf8bf26586a7b2d8f861cf5b8c7157063435b824a4de4a57b0"
+      },
+      "state": "preparing",
+      "target_digest": "c76fe6919b20f313fe6acbea619f892511c162b254764ad7d589d0c57b4c71b6"
+    }
+  }
 }
