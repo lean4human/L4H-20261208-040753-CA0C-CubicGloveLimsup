@@ -24,6 +24,30 @@
           "value": "该等式确定了三正则图在最坏情形下每个顶点所需手套数的渐近值，并达到由手套面计数给出的普遍下界。上界对每个充分大的可允许阶数一致成立，构造中匹配之外的每条跨边至多增加一只手套。"
         }
       },
+      "review": {
+        "boundary_cases": "Order four is included and has maximum 3. Every positive admissible order is even and at least four. There is no assumption of exact internal bisections.",
+        "correspondence": {
+          "conclusion": "The limsup of M_gl(3,n)/n along admissible orders is 1/2, the value found in the documented written solution.",
+          "correspondence": "Numbering vertices by Fin n preserves the schedule and each used physical glove. The cofinal principal-filter intersection implements the restriction to orders for which the extremum exists. The Lean proposition makes the numerical value to verify explicit.",
+          "definitions": "The trace and cardinality implement the paper glove game. Each order uses the maximum of the actual least clean costs among cubic graphs on Fin n.",
+          "hypotheses": "The graph has a finite vertex set, no loops or parallel edges, and degree exactly three at every vertex. The order class comprises the even integers at least four.",
+          "reviewer": "site-review-5CCGEFpXswHxIFnzoVUyErL4eXxCqkXXRWNNYC1kF-8",
+          "scope": "The sole assigned subquestion is the numbered cubic Problem 2. Theorem 5(a) supplies a sufficient construction for exact matching cuts. Related complete and balanced complete bipartite problems ask other quantities.",
+          "source_statement": "Byrne, Sherwood and Wilmarth, Clean handshake sequences, arXiv:2610.17602v2, §4, Problem 2, p. 15 asks to determine M_gl(3). Page 14 defines it as a limsup of normalized order-wise maxima. Definition 1 is on pp. 2–3."
+        },
+        "dependencies": "The target uses Mathlib graph, finite-set, natural lattice and real limsup definitions. The written solution uses the internal half of Anastos, Cooley, Kang and Kwan, Theorem 1.4. The pinned Lean reduction assumes ApproximateInternalBisection.",
+        "domains": "All finite undirected simple cubic graphs, represented on Fin n, including disconnected graphs. All even integers n at least four. Real normalized costs and limsup.",
+        "evidence": {
+          "audit_sha256": "eeab9d3254e404bd53e9d605d9862ac614e2f100bafa6c083a01c4742513dce7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d8c566326f466033e574abb9b6f3d2661f73c8f4cf1447dcb9f32b8878baf797"
+        },
+        "nonvacuity": "An antipodally matched even cycle supplies every admissible order. One glove per edge bounds the nonempty cost set and finitely many graphs supply an attained maximum. The order filter is cofinal.",
+        "preparer": "site-publication-fd0a79aece82274150169ffb4536aec3aa478970",
+        "reviewer": "site-review-5CCGEFpXswHxIFnzoVUyErL4eXxCqkXXRWNNYC1kF-8",
+        "source_sha256": "06d33ed597e2dfcf8bf26586a7b2d8f861cf5b8c7157063435b824a4de4a57b0",
+        "target_digest": "c76fe6919b20f313fe6acbea619f892511c162b254764ad7d589d0c57b4c71b6"
+      },
       "source": {
         "authors": [
           "John Byrne",
@@ -36,7 +60,7 @@
         "revision": "fd0a79aece82274150169ffb4536aec3aa478970",
         "sha256": "06d33ed597e2dfcf8bf26586a7b2d8f861cf5b8c7157063435b824a4de4a57b0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c76fe6919b20f313fe6acbea619f892511c162b254764ad7d589d0c57b4c71b6"
     }
   }
