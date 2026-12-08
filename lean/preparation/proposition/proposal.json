@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each vertex is a player and each edge is performed exactly once.",
+      "id": "handshake-schedule",
+      "lean_fragment": "structure CubicGlove.Schedule {P : Type*} (G : SimpleGraph P)\n    [Fintype G.edgeSet] (A : Type*) where\n  move : Fin (Fintype.card G.edgeSet) → Move P A\n  covers : ∀ e : G.edgeSet, ∃! i, (move i).edge = e.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A glove has two reversible sides whose labels are initially empty. In a one-glove move the two players directly touch opposite sides. In a two-glove move the worn sides are directly touched and the two outside sides both receive the union of their previous label sets. Each directly touched side gains its player's label, and every other side keeps its labels. A move is clean if each directly touched side previously held only labels of the player touching it, if any.",
+      "id": "clean-trace",
+      "lean_fragment": "structure CubicGlove.Schedule.CleanTrace {P A : Type*} {G : SimpleGraph P}\n    [Fintype G.edgeSet] (S : Schedule G A) where\n  labels : Fin (Fintype.card G.edgeSet + 1) → Side A → Set P\n  initial : labels 0 = fun _ => ∅\n  step : ∀ i, (S.move i).Transition (labels i.castSucc) (labels i.succ)\n  clean : ∀ i, (S.move i).Clean (labels i.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite undirected simple graph $G$, let $\\mathrm{gl}(G)$ be the minimum number of distinct physical gloves used in a clean handshake schedule in the sense of Definition 1.",
+      "id": "minimum-physical-glove-cost",
+      "lean_fragment": "noncomputable def CubicGlove.gloveNumber {P : Type} (G : SimpleGraph P)\n    [Fintype G.edgeSet] : ℕ :=\n  sInf (CubicGlove.gloveCosts G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each even integer $n\\ge4$, let $M_{\\mathrm{gl}}(3,n)$ be the maximum of $\\mathrm{gl}(G)$ over all $n$-vertex simple $3$-regular graphs, including disconnected graphs.",
+      "id": "cubic-order-maximum",
+      "lean_fragment": "noncomputable def CubicGlove.cubicGloveValues (n : ℕ) : Set ℕ := by\n  classical\n  exact {k | ∃ G : SimpleGraph (Fin n), G.IsRegularOfDegree 3 ∧ CubicGlove.gloveNumber G = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\limsup_{\\substack{n\\to\\infty\\\\n\\ge4,\\; n\\ {\\rm even}}}\n  \\frac{M_{\\mathrm{gl}}(3,n)}{n}=\\frac12.\n$$",
+      "id": "asymptotic-limsup",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  limsup CubicGlove.normalizedCubicGloveMax CubicGlove.admissibleAtTop = (1 / 2 : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd0a79aece82274150169ffb4536aec3aa478970",
+  "reading": {
+    "en": {
+      "contribution": "The frozen equality gives the limsup of the attained worst-case glove cost divided by order over every admissible order of a simple cubic graph, including disconnected graphs.",
+      "credit": "John Byrne, Colby Sherwood and Brian Wilmarth posed Problem 2. TrureTuring contributor loning documented the written solution on December 1, 2026 in issue 37077, comment 7299535458, using Theorem 1.4 by Michael Anastos, Oliver Cooley, Mihyun Kang and Matthew Kwan. The fixed TrureTuring Lean argument retains the approximate internal bisection as a premise.",
+      "motivation": "Each physical glove has two sides and each side can directly touch at most one player. Problem 2 asks whether the worst cubic graphs asymptotically attain the resulting lower bound per vertex.",
+      "statement": "For a finite undirected simple graph $G$, let $\\mathrm{gl}(G)$ be the minimum number of distinct physical gloves used in a clean handshake schedule in the sense of Definition 1. Each vertex is a player and each edge is performed exactly once. A glove has two reversible sides whose labels are initially empty. In a one-glove move the two players directly touch opposite sides. In a two-glove move the worn sides are directly touched and the two outside sides both receive the union of their previous label sets. Each directly touched side gains its player's label, and every other side keeps its labels. A move is clean if each directly touched side previously held only labels of the player touching it, if any.\n\nFor each even integer $n\\ge4$, let $M_{\\mathrm{gl}}(3,n)$ be the maximum of $\\mathrm{gl}(G)$ over all $n$-vertex simple $3$-regular graphs, including disconnected graphs. Determine the limiting upper value asked for in Problem 2. The equality to verify is\n$$\n\\limsup_{\\substack{n\\to\\infty\\\\n\\ge4,\\; n\\ {\\rm even}}}\n  \\frac{M_{\\mathrm{gl}}(3,n)}{n}=\\frac12.\n$$",
+      "title": "Cubic glove numbers in the limit (Byrne, Sherwood and Wilmarth, Problem 2)"
+    },
+    "zh": {
+      "contribution": "冻结命题对所有可实现阶数取最坏手套数，即对全部有限无向简单三正则图取最大值，包含不连通图，再除以阶数并取极限上确界。",
+      "credit": "John Byrne、Colby Sherwood 与 Brian Wilmarth 提出问题 2。TrureTuring 贡献者 loning 于 2026 年 12 月 1 日在议题 #37077 评论 7299535458 给出书面解答，使用 Michael Anastos、Oliver Cooley、Mihyun Kang 与 Matthew Kwan 的定理 1.4。固定上游的 Lean 推导仍以近似内部二分为前提。",
+      "motivation": "每只手套有两个面，每个面只能直接接触同一位参与者。问题 2 问的是三正则图最坏情形下的单位顶点手套数能否在渐近意义下达到这个下界。",
+      "statement": "对有限无向简单图 $G$，设 $\\mathrm{gl}(G)$ 为按原文定义 1 完成清洁握手序列所使用的不同实体手套数的最小值。每个顶点对应一名参与者，每条边恰执行一次。每只手套有可翻转的两面，各面的初始污染标签均为空。单手套握手中，两人分别直接接触手套的两面。双手套握手中，两人各直接接触所戴手套的内侧，两只手套的外侧均更新为原标签集合的并集。每个直接接触面加入接触者的标签，其余各面保留原标签。一次握手是清洁的，当且仅当每个直接接触面原先的标签都属于接触该面的参与者。\n\n对每个偶数 $n\\ge4$，令 $M_{\\mathrm{gl}}(3,n)$ 为所有 $n$ 阶简单三正则图的 $\\mathrm{gl}(G)$ 的最大值，其中包括不连通图。求原文问题 2 所问的极限上确界。待验证的等式为\n$$\n\\limsup_{\\substack{n\\to\\infty\\\\n\\ge4,\\; n\\ {\\rm even}}}\n  \\frac{M_{\\mathrm{gl}}(3,n)}{n}=\\frac12.\n$$",
+      "title": "三正则图手套数的渐近最大值（Byrne、Sherwood 与 Wilmarth，问题 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-040753-CA0C-CubicGloveLimsup",
+  "review_scope": {
+    "boundary_cases": "Order four is included and has maximum 3. Every positive admissible order is even and at least four. There is no assumption of exact internal bisections.",
+    "correspondence": {
+      "conclusion": "The limsup of M_gl(3,n)/n along admissible orders is 1/2, the value found in the documented written solution.",
+      "correspondence": "Numbering vertices by Fin n preserves the schedule and each used physical glove. The cofinal principal-filter intersection implements the restriction to orders for which the extremum exists. The Lean proposition makes the numerical value to verify explicit.",
+      "definitions": "The trace and cardinality implement the paper glove game. Each order uses the maximum of the actual least clean costs among cubic graphs on Fin n.",
+      "hypotheses": "The graph has a finite vertex set, no loops or parallel edges, and degree exactly three at every vertex. The order class comprises the even integers at least four.",
+      "reviewer": "site-review-5CCGEFpXswHxIFnzoVUyErL4eXxCqkXXRWNNYC1kF-8",
+      "scope": "The sole assigned subquestion is the numbered cubic Problem 2. Theorem 5(a) supplies a sufficient construction for exact matching cuts. Related complete and balanced complete bipartite problems ask other quantities.",
+      "source_statement": "Byrne, Sherwood and Wilmarth, Clean handshake sequences, arXiv:2610.17602v2, §4, Problem 2, p. 15 asks to determine M_gl(3). Page 14 defines it as a limsup of normalized order-wise maxima. Definition 1 is on pp. 2–3."
+    },
+    "dependencies": "The target uses Mathlib graph, finite-set, natural lattice and real limsup definitions. The written solution uses the internal half of Anastos, Cooley, Kang and Kwan, Theorem 1.4. The pinned Lean reduction assumes ApproximateInternalBisection.",
+    "domains": "All finite undirected simple cubic graphs, represented on Fin n, including disconnected graphs. All even integers n at least four. Real normalized costs and limsup.",
+    "nonvacuity": "An antipodally matched even cycle supplies every admissible order. One glove per edge bounds the nonempty cost set and finitely many graphs supply an attained maximum. The order filter is cofinal.",
+    "preparer": "site-publication-fd0a79aece82274150169ffb4536aec3aa478970",
+    "reviewer": "site-review-5CCGEFpXswHxIFnzoVUyErL4eXxCqkXXRWNNYC1kF-8",
+    "source_sha256": "06d33ed597e2dfcf8bf26586a7b2d8f861cf5b8c7157063435b824a4de4a57b0",
+    "target_digest": "c76fe6919b20f313fe6acbea619f892511c162b254764ad7d589d0c57b4c71b6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Byrne",
+      "Colby Sherwood",
+      "Brian Wilmarth"
+    ],
+    "locator": "arXiv:2610.17602v2, §4, Problem 2, p. 15. The extremal quantity is defined on p. 14 and the glove model in Definition 1, pp. 2–3.",
+    "path": "README.md",
+    "prior_credit": "Byrne, Sherwood and Wilmarth posed Problem 2 in arXiv:2610.17602v1 and retained it in v2. The TrureTuring contributor loning documented the written solution with value 1/2 in issue #37077 on 1 December 2026 and submitted PR #37114. It uses the almost-internal bisection theorem of Michael Anastos, Oliver Cooley, Mihyun Kang and Matthew Kwan (Theorem 1.4). The pinned TrureTuring Lean endpoint establishes the limsup with the explicit premise ApproximateInternalBisection. Formalizing that premise remains open in this development.",
+    "revision": "fd0a79aece82274150169ffb4536aec3aa478970",
+    "sha256": "06d33ed597e2dfcf8bf26586a7b2d8f861cf5b8c7157063435b824a4de4a57b0"
+  },
+  "source_digest": "06d33ed597e2dfcf8bf26586a7b2d8f861cf5b8c7157063435b824a4de4a57b0",
+  "sources": {
+    "README.md": {
+      "sha256": "06d33ed597e2dfcf8bf26586a7b2d8f861cf5b8c7157063435b824a4de4a57b0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Topology.Instances.Real.Lemmas\nimport Mathlib.Topology.Order.LiminfLimsup\n\nopen Filter SimpleGraph\n\n/-- A physical glove together with one of its two sides. -/\nabbrev CubicGlove.Side (A : Type*) := A × Bool\n\ndef CubicGlove.flip {A : Type*} (a : CubicGlove.Side A) : CubicGlove.Side A :=\n  (a.1, !a.2)\n\n/-- The named sides of worn gloves are the inside sides. -/\ninductive CubicGlove.Move (P A : Type*)\n  | one (x y : P) (a : CubicGlove.Side A)\n  | two (x y : P) (a b : CubicGlove.Side A) (distinct : a ≠ b)\n\nopen CubicGlove (Side flip Move)\n\ndef CubicGlove.Move.edge {P A : Type*} : Move P A → Sym2 P\n  | .one x y _ | .two x y _ _ _ => s(x, y)\n\ndef CubicGlove.Move.touches {P A : Type*} : Move P A → Side A → P → Prop\n  | .one x y a, s, p => (s = a ∧ p = x) ∨ (s = flip a ∧ p = y)\n  | .two x y a b _, s, p => (s = a ∧ p = x) ∨ (s = b ∧ p = y)\n\nnoncomputable def CubicGlove.Move.gloves {P A : Type*} (move : Move P A) : Finset A := by\n  classical\n  exact match move with\n  | .one _ _ a => {a.1}\n  | .two _ _ a b _ => {a.1, b.1}\n\ndef CubicGlove.Move.Clean {P A : Type*}\n    (move : Move P A) (before : Side A → Set P) : Prop :=\n  ∀ s p, move.touches s p → before s ⊆ {p}\n\n/-- All equations use the same before-state, including the union of outside labels. -/\ndef CubicGlove.Move.Transition {P A : Type*} :\n    Move P A → (Side A → Set P) → (Side A → Set P) → Prop\n  | .one x y a, before, after =>\n    after a = before a ∪ {x} ∧\n    after (flip a) = before (flip a) ∪ {y} ∧\n    (∀ s, s ≠ a → s ≠ flip a → after s = before s)\n  | .two x y a b _, before, after =>\n    after a = before a ∪ {x} ∧\n    after b = before b ∪ {y} ∧\n    after (flip a) = before (flip a) ∪ before (flip b) ∧\n    after (flip b) = before (flip a) ∪ before (flip b) ∧\n    (∀ s, s ≠ a → s ≠ b → s ≠ flip a → s ≠ flip b → after s = before s)\n\n/-- There is exactly one move per prescribed edge. -/\nstructure CubicGlove.Schedule {P : Type*} (G : SimpleGraph P)\n    [Fintype G.edgeSet] (A : Type*) where\n  move : Fin (Fintype.card G.edgeSet) → Move P A\n  covers : ∀ e : G.edgeSet, ∃! i, (move i).edge = e.val\n\nopen CubicGlove (Schedule)\n\nstructure CubicGlove.Schedule.CleanTrace {P A : Type*} {G : SimpleGraph P}\n    [Fintype G.edgeSet] (S : Schedule G A) where\n  labels : Fin (Fintype.card G.edgeSet + 1) → Side A → Set P\n  initial : labels 0 = fun _ => ∅\n  step : ∀ i, (S.move i).Transition (labels i.castSucc) (labels i.succ)\n  clean : ∀ i, (S.move i).Clean (labels i.castSucc)\n\nnoncomputable def CubicGlove.Schedule.used {P A : Type*} {G : SimpleGraph P}\n    [Fintype G.edgeSet] (S : Schedule G A) : Finset A := by\n  classical\n  exact Finset.univ.biUnion (fun i => (S.move i).gloves)\n\nnoncomputable def CubicGlove.Schedule.cost {P A : Type*} {G : SimpleGraph P}\n    [Fintype G.edgeSet] (S : Schedule G A) : ℕ :=\n  S.used.card\n\ndef CubicGlove.gloveCosts {P : Type} (G : SimpleGraph P) [Fintype G.edgeSet] : Set ℕ :=\n  {k | ∃ (A : Type) (S : Schedule G A), Nonempty S.CleanTrace ∧ S.cost = k}\n\nnoncomputable def CubicGlove.gloveNumber {P : Type} (G : SimpleGraph P)\n    [Fintype G.edgeSet] : ℕ :=\n  sInf (CubicGlove.gloveCosts G)\n\ndef CubicGlove.admissibleOrders : Set ℕ := {n | 4 ≤ n ∧ Even n}\n\nnoncomputable def CubicGlove.cubicGloveValues (n : ℕ) : Set ℕ := by\n  classical\n  exact {k | ∃ G : SimpleGraph (Fin n), G.IsRegularOfDegree 3 ∧ CubicGlove.gloveNumber G = k}\n\nnoncomputable def CubicGlove.cubicGloveMax (n : ℕ) : ℕ :=\n  sSup (CubicGlove.cubicGloveValues n)\n\nnoncomputable def CubicGlove.normalizedCubicGloveMax (n : ℕ) : ℝ :=\n  (CubicGlove.cubicGloveMax n : ℝ) / n\n\ndef CubicGlove.admissibleAtTop : Filter ℕ :=\n  atTop ⊓ 𝓟 CubicGlove.admissibleOrders\n\ndef wishpool_target_prop : Prop :=\n  limsup CubicGlove.normalizedCubicGloveMax CubicGlove.admissibleAtTop = (1 / 2 : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "c76fe6919b20f313fe6acbea619f892511c162b254764ad7d589d0c57b4c71b6"
+  },
+  "target_id": "proposition"
+}
